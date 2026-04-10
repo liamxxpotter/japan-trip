@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan 2026 — Liam · Christy · Aidan · Brian · Natasha</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --bg-card: #181818;
+    --bg-card-hover: #212121;
+    --text: #f0ece4;
+    --text-muted: #888070;
+    --accent: #c8102e;
+    --accent-light: #e8d5b7;
+    --border: #272727;
+    --nav-height: 54px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: var(--nav-height);
+    background: rgba(15,15,15,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 2px;
+    white-space: nowrap;
+    min-width: max-content;
+  }
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-right: 16px;
+    flex-shrink: 0;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 20px;
+    transition: all 0.18s;
+  }
+  nav a:hover { color: var(--text); background: rgba(255,255,255,0.07); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    min-height: 640px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover;
+    background-position: center 40%;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.55) 50%, rgba(15,15,15,1) 100%);
+  }
+  .hero-content {
+    position: relative;
+    padding: 0 48px 64px;
+    max-width: 960px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .hero-title {
+    font-size: clamp(56px, 10vw, 108px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-travelers {
+    font-size: 18px;
+    color: var(--accent-light);
+    margin-bottom: 44px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+  .hero-stats { display: flex; gap: 44px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-value { font-size: 30px; font-weight: 800; line-height: 1; }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 5px;
+  }
+
+  /* ─── CITY SECTION ─── */
+  .city-section { margin-bottom: 88px; }
+  .city-hero {
+    height: 58vh;
+    min-height: 420px;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+  }
+  .city-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.75) 100%);
+  }
+  .city-hero-content {
+    position: relative;
+    padding: 40px 48px;
+    width: 100%;
+  }
+  .city-number {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .city-name {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .city-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .city-dates { font-size: 15px; color: var(--accent-light); }
+  .city-hotel {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    padding-left: 20px;
+    border-left: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hotel-link {
+    color: rgba(255,255,255,0.85);
+    text-decoration: underline;
+    text-decoration-color: rgba(255,255,255,0.25);
+    text-underline-offset: 2px;
+  }
+  .hotel-link:hover { color: white; text-decoration-color: white; }
+
+  /* ─── TRANSPORT STRIP ─── */
+  .transport-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 48px;
+    padding: 18px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .transport-icon { font-size: 20px; flex-shrink: 0; }
+  .transport-details { flex: 1; font-size: 13px; color: var(--text-muted); min-width: 200px; }
+  .transport-details strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 14px; }
+  .transport-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    white-space: nowrap;
+    transition: all 0.18s;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .transport-link:hover { background: var(--accent); color: white; }
+
+  /* ─── DAYS GRID ─── */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  .day-card {
+    background: var(--bg-card);
+    padding: 28px 32px;
+    transition: background 0.18s;
+  }
+  .day-card:hover { background: var(--bg-card-hover); }
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .day-num {
+    font-size: 10px;
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .day-date { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+  .day-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .day-activities {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .day-activities li {
+    font-size: 13.5px;
+    color: #b8b0a0;
+    padding-left: 15px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .day-activities li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  /* ─── VENUE + MAP LINKS ─── */
+  .vl {
+    color: #c8c0b0;
+    text-decoration: underline;
+    text-decoration-color: rgba(200,16,46,0.35);
+    text-underline-offset: 2px;
+    transition: color 0.15s;
+  }
+  .vl:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .ml {
+    font-size: 11px;
+    text-decoration: none;
+    opacity: 0.45;
+    margin-left: 2px;
+    transition: opacity 0.15s;
+    vertical-align: middle;
+  }
+  .ml:hover { opacity: 1; }
+
+  /* ─── TAGS ─── */
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+  .tag-priority { background: rgba(200,16,46,0.15); color: #e05070; border: 1px solid rgba(200,16,46,0.3); }
+  .tag-book { background: rgba(255,160,0,0.12); color: #e8a030; border: 1px solid rgba(255,160,0,0.3); }
+  .tag-note { background: rgba(100,160,240,0.12); color: #80a8e8; border: 1px solid rgba(100,160,240,0.25); }
+
+  /* ─── FULL SECTIONS ─── */
+  .full-section {
+    padding: 64px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  /* ─── BOOKING LIST ─── */
+  .booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .booking-item {
+    background: var(--bg-card);
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 16px;
+    padding: 16px 22px;
+    align-items: start;
+    transition: background 0.15s;
+  }
+  .booking-item:hover { background: var(--bg-card-hover); }
+  .booking-num { font-size: 12px; font-weight: 900; color: var(--accent); padding-top: 1px; }
+  .booking-what { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .booking-notes { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .booking-when {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 1px;
+    align-self: start;
+  }
+  .u-now  { background: rgba(200,16,46,0.15);  color: #e05070; border: 1px solid rgba(200,16,46,0.3); }
+  .u-asap { background: rgba(255,150,0,0.12);  color: #e89028; border: 1px solid rgba(255,150,0,0.3); }
+  .u-soon { background: rgba(80,180,100,0.12); color: #68c078; border: 1px solid rgba(80,180,100,0.28); }
+
+  /* ─── BUDGET ─── */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    max-width: 640px;
+  }
+  .budget-table tr { border-bottom: 1px solid var(--border); }
+  .budget-table td { padding: 13px 0; color: var(--text-muted); }
+  .budget-table td:last-child { text-align: right; color: var(--text); font-weight: 600; }
+  .budget-table tr.total td { color: var(--text); font-weight: 900; font-size: 17px; border-top: 2px solid #444; padding-top: 18px; }
+
+  /* ─── VENUES ─── */
+  .venues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .venue-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .venue-cat-header {
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .venue-city-group {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .venue-city-group:last-child { border-bottom: none; }
+  .venue-city-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .venue-names { font-size: 13.5px; color: var(--text); line-height: 1.6; }
+
+  /* ─── DAILY COST + LOCAL PICKS ─── */
+  .local-picks {
+    margin: 0 48px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+  .local-picks-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .local-picks-header {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  .cost-badge {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-light);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cost-badge span { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .local-picks-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .local-picks-col {
+    padding: 18px 24px;
+  }
+  .local-picks-col:first-child { border-right: 1px solid var(--border); }
+  .local-picks-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .local-picks-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .local-picks-list li {
+    font-size: 13px;
+    color: #b0a898;
+    line-height: 1.45;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .local-picks-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  @media (max-width: 700px) {
+    .local-picks { margin: 0 24px; }
+    .local-picks-cols { grid-template-columns: 1fr; }
+    .local-picks-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 2;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 700px) {
+    .hero-content { padding: 0 24px 48px; }
+    .city-hero-content { padding: 28px 24px; }
+    .transport-strip { margin: 16px 24px; }
+    .full-section { padding: 48px 24px; }
+    .venues-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .booking-item { grid-template-columns: 28px 1fr; }
+    .booking-when { grid-column: 2; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Japan '26</span>
+    <a href="#tokyo">Tokyo</a>
+    <a href="#hakone">Hakone</a>
+    <a href="#nagano">Nagano</a>
+    <a href="#takayama">Takayama</a>
+    <a href="#kanazawa">Kanazawa</a>
+    <a href="#kyoto">Kyoto</a>
+    <a href="#osaka">Osaka</a>
+    <a href="#hiroshima">Hiroshima</a>
+    <a href="#miyajima">Miyajima</a>
+    <a href="#booking">Bookings</a>
+    <a href="#budget">Budget</a>
+    <a href="#curated">Eats &amp; Drinks</a>
+  </div>
+</nav>
+
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Oct 27 – Nov 20, 2026</div>
+    <h1 class="hero-title">Japan<br><span>2026</span></h1>
+    <div class="hero-travelers">Liam · Christy · Aidan · Brian · Natasha</div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">25</span><span class="stat-label">Days</span></div>
+      <div class="stat"><span class="stat-value">10</span><span class="stat-label">Cities</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Travellers</span></div>
+      <div class="stat"><span class="stat-value">A$78k</span><span class="stat-label">Total budget</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ TOKYO ═══ -->
+<section class="city-section" id="tokyo">
+  <div class="city-hero" style="background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1800&q=80')">
+    <div class="city-hero-content">
+      <div class="city-number">City 01 of 10</div>
+      <h2 class="city-name">Tokyo</h2>
+      <div class="city-meta">
+        <span class="city-dates">Oct 27 – Nov 2 · 6 nights</span>
+        <span class="city-hotel">🏨 <a href="https://trunk-hotel.com/" target="_blank" class="hotel-link">Trunk Hotel Shibuya</a> <a href="https://maps.google.com/?q=Trunk+Hotel+Shibuya+Tokyo" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">✈️</span>
+    <div class="transport-details">
+      <strong>JAL JL52 — SYD → HND · Departs 09:15, arrives 16:55</strong>
+      Liam + Christy: Business class (QFF points) · Aidan + Brian + Natasha: Economy · Book individually — not as a group of 5
+    </div>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D1</span><span class="day-date">Oct 27</span><span class="day-title">Arrival</span></div>
+      <ul class="day-activities">
+        <li>Arrive HND 16:55 · Keikyu → Shinagawa, onward to Shibuya (~35 min)</li>
+        <li>Check in <a href="https://trunk-hotel.com/" target="_blank" class="vl">Trunk Hotel Shibuya</a> <a href="https://maps.google.com/?q=Trunk+Hotel+Shibuya+Tokyo" target="_blank" class="ml">📍</a></li>
+        <li>Walk Shibuya / Daikanyama · Easy dinner — ramen or izakaya</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D2</span><span class="day-date">Oct 28</span><span class="day-title">Shibuya / Daikanyama / Nakameguro</span></div>
+      <ul class="day-activities">
+        <li><a href="https://fuglen.com/pages/tokyo" target="_blank" class="vl">Fuglen Tokyo</a> <a href="https://maps.google.com/?q=Fuglen+Tokyo+Tomigaya" target="_blank" class="ml">📍</a> (Tomigaya) — morning coffee</li>
+        <li><a href="https://store.tsite.jp/daikanyama/" target="_blank" class="vl">Daikanyama T-Site</a> <a href="https://maps.google.com/?q=Daikanyama+T-Site+Tokyo" target="_blank" class="ml">📍</a>, Nakameguro canal walk — foliage starting</li>
+        <li>Liam: <a href="https://maps.google.com/?q=Spring+Valley+Brewery+Daikanyama+Tokyo" target="_blank" class="vl">Spring Valley Brewery</a> <a href="https://maps.google.com/?q=Spring+Valley+Brewery+Daikanyama+Tokyo" target="_blank" class="ml">📍</a> Daikanyama (evening)</li>
+        <li>Aidan: <a href="https://maps.google.com/?q=Round1+Shibuya+Tokyo" target="_blank" class="vl">Round1 Shibuya</a> <a href="https://maps.google.com/?q=Round1+Shibuya+Tokyo" target="_blank" class="ml">📍</a> arcade (evening option)</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D3</span><span class="day-date">Oct 29</span><span class="day-title">Asakusa / Nikko option</span></div>
+      <ul class="day-activities">
+        <li><a href="https://www.senso-ji.jp/english/" target="_blank" class="vl">Senso-ji Temple</a> <a href="https://maps.google.com/?q=Senso-ji+Temple+Asakusa+Tokyo" target="_blank" class="ml">📍</a> — Nakamise-dori</li>
+        <li>Aidan: <a href="https://maps.google.com/?q=Demon+Slayer+pilgrimage+Asakusa+Tokyo" target="_blank" class="vl">Demon Slayer pilgrimage locations</a></li>
+        <li>Liam: <a href="https://maps.google.com/?q=Yanagichome+auto+parts+Tokyo" target="_blank" class="vl">Yanagichome auto parts district</a> <a href="https://maps.google.com/?q=Yanagichome+Koto+Tokyo" target="_blank" class="ml">📍</a> (morning detour)</li>
+        <li>Optional Nikko day trip — Spacia X ×5, book ahead <span class="tag tag-book">Book ahead</span></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D4</span><span class="day-date">Oct 30</span><span class="day-title">Split — Akihabara / Harajuku / Ueno</span></div>
+      <ul class="day-activities">
+        <li>Aidan: <a href="https://maps.google.com/?q=Akihabara+Electric+Town+Tokyo" target="_blank" class="vl">Akihabara</a> <a href="https://maps.google.com/?q=Akihabara+Electric+Town+Tokyo" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Taito+Station+Arcade+Akihabara" target="_blank" class="vl">Taito Station arcades</a>, <a href="https://maps.google.com/?q=Nakano+Broadway+Tokyo" target="_blank" class="vl">Nakano Broadway</a></li>
+        <li>Liam + Christy: <a href="https://maps.google.com/?q=Harajuku+Takeshita+Street+Tokyo" target="_blank" class="vl">Harajuku</a> <a href="https://maps.google.com/?q=Harajuku+Tokyo" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Omotesando+Tokyo" target="_blank" class="vl">Omotesando</a>, <a href="https://www.meijijingu.or.jp/en/" target="_blank" class="vl">Meiji Jingu</a> <a href="https://maps.google.com/?q=Meiji+Jingu+Shrine+Tokyo" target="_blank" class="ml">📍</a></li>
+        <li>Brian + Natasha: <a href="https://www.tnm.jp/?lang=en" target="_blank" class="vl">Ueno National Museum</a> <a href="https://maps.google.com/?q=Tokyo+National+Museum+Ueno" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Ameya-Yokocho+Market+Ueno+Tokyo" target="_blank" class="vl">Ameya-Yokocho</a></li>
+        <li>Regroup: <a href="https://maps.google.com/?q=Shinjuku+Izakaya+Tokyo" target="_blank" class="vl">Shinjuku izakaya dinner</a></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D5</span><span class="day-date">Oct 31</span><span class="day-title">Shinjuku / Records / Omakase</span></div>
+      <ul class="day-activities">
+        <li><a href="https://diskunion.net/portal/ct/detail/1008000104" target="_blank" class="vl">Disk Union Shinjuku</a> <a href="https://maps.google.com/?q=Disk+Union+Shinjuku+Tokyo" target="_blank" class="ml">📍</a> (Liam + Aidan)</li>
+        <li>Aidan: <a href="https://maps.google.com/?q=Yotsuya+Station+Steps+Your+Name+Tokyo" target="_blank" class="vl">Yotsuya stairs</a> <a href="https://maps.google.com/?q=Yotsuya+Station+Tokyo" target="_blank" class="ml">📍</a> — Your Name pilgrimage</li>
+        <li><a href="https://www.env.go.jp/garden/shinjukugyoen/english/" target="_blank" class="vl">Shinjuku Gyoen</a> <a href="https://maps.google.com/?q=Shinjuku+Gyoen+National+Garden+Tokyo" target="_blank" class="ml">📍</a> foliage walk (all)</li>
+        <li>Evening: Sushi omakase — <a href="https://maps.google.com/?q=Harutaka+Ginza+Tokyo" target="_blank" class="vl">Harutaka</a> or <a href="https://maps.google.com/?q=Sushi+Yoshitake+Ginza+Tokyo" target="_blank" class="vl">Sushi Yoshitake</a> <span class="tag tag-book">Book 1–3 months ahead</span></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D6</span><span class="day-date">Nov 1</span><span class="day-title">Ghibli Museum / Shimokitazawa</span></div>
+      <ul class="day-activities">
+        <li><a href="https://www.ghibli-museum.jp/en/" target="_blank" class="vl">Ghibli Museum Mitaka</a> <a href="https://maps.google.com/?q=Ghibli+Museum+Mitaka+Tokyo" target="_blank" class="ml">📍</a> — Aidan <span class="tag tag-priority">Top priority</span> · Buy Aug/Sep via Lawson</li>
+        <li>Liam + Christy + Brian + Natasha: <a href="https://maps.google.com/?q=Inokashira+Park+Mitaka+Tokyo" target="_blank" class="vl">Inokashira Park</a> <a href="https://maps.google.com/?q=Inokashira+Park+Mitaka+Tokyo" target="_blank" class="ml">📍</a> foliage</li>
+        <li>Afternoon: <a href="https://maps.google.com/?q=Koenji+record+shops+Tokyo" target="_blank" class="vl">Koenji vintage + record shops</a> <a href="https://maps.google.com/?q=Koenji+Tokyo" target="_blank" class="ml">📍</a> (Liam + Aidan)</li>
+        <li><a href="https://maps.google.com/?q=Shimokitazawa+Tokyo" target="_blank" class="vl">Shimokitazawa</a> <a href="https://maps.google.com/?q=Shimokitazawa+Tokyo" target="_blank" class="ml">📍</a> — vintage, cafes, live music (Christy + Aidan)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Shibuya / Daikanyama</div>
+      <div class="cost-badge">~A$340<span>/pp · day avg</span> <span>· spikes ~A$750 on omakase night (D5)</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://fuglen.com/pages/tokyo" target="_blank" class="vl">Fuglen Tokyo</a> <a href="https://maps.google.com/?q=Fuglen+Tokyo+Tomigaya" target="_blank" class="ml">📍</a> — Tomigaya, 5 min walk · Norwegian, best espresso in the neighbourhood</li>
+          <li><a href="https://maps.google.com/?q=Onibus+Coffee+Nakameguro+Tokyo" target="_blank" class="vl">Onibus Coffee</a> <a href="https://maps.google.com/?q=Onibus+Coffee+Nakameguro" target="_blank" class="ml">📍</a> — Nakameguro, 15 min walk · single origins, relaxed canal-side vibe</li>
+          <li><a href="https://maps.google.com/?q=Bear+Pond+Espresso+Shimokitazawa" target="_blank" class="vl">Bear Pond Espresso</a> <a href="https://maps.google.com/?q=Bear+Pond+Espresso+Tokyo" target="_blank" class="ml">📍</a> — Shimokitazawa, 25 min · cult status, cash only, strict about their shots</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Buri+sake+bar+Daikanyama+Tokyo" target="_blank" class="vl">Buri</a> <a href="https://maps.google.com/?q=Buri+Daikanyama" target="_blank" class="ml">📍</a> — Daikanyama, 15 min walk · neighbourhood sake bar, no reservations, always excellent</li>
+          <li><a href="https://maps.google.com/?q=Bar+Trench+Ebisu+Tokyo" target="_blank" class="vl">Bar Trench</a> <a href="https://maps.google.com/?q=Bar+Trench+Ebisu" target="_blank" class="ml">📍</a> — Ebisu, 20 min walk · natural wine + serious cocktails, intimate, no standing room</li>
+          <li><a href="https://maps.google.com/?q=Tight+bar+Shimokitazawa+Tokyo" target="_blank" class="vl">Tight</a> <a href="https://maps.google.com/?q=Tight+Shimokitazawa" target="_blank" class="ml">📍</a> — Shimokitazawa, 25 min · classic dive bar energy, live music on weekends</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ HAKONE ═══ -->
+<section class="city-section" id="hakone">
+  <div class="city-hero" style="background-image: url('https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1800&q=80')">
+    <div class="city-hero-content">
+      <div class="city-number">City 02 of 10</div>
+      <h2 class="city-name">Hakone</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 2 – 5 · 3 nights</span>
+        <span class="city-hotel">🏨 <a href="https://en.hakone-retreat.com/" target="_blank" class="hotel-link">Hakone Retreat fore/aft</a> <a href="https://maps.google.com/?q=Hakone+Retreat+Fore+Sengokuhara" target="_blank" class="ml">📍</a> <span class="tag tag-priority">Book ASAP — limited rooms</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚃</span>
+    <div class="transport-details">
+      <strong>Romancecar — Shinjuku → Hakone-Yumoto (~85 min) · ~A$38pp</strong>
+      Then shuttle/taxi to Hakone Retreat (~15 min) · Private rotenburo baths per room
+    </div>
+    <a class="transport-link" href="https://www.odakyu.jp/english/romancecar/" target="_blank">Odakyu / Ekinet →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D7</span><span class="day-date">Nov 2</span><span class="day-title">Travel / Settle</span></div>
+      <ul class="day-activities">
+        <li>Romancecar Shinjuku → Hakone-Yumoto · Shuttle/taxi to Hakone Retreat</li>
+        <li>Private rotenburo baths · Easy evening, in-house dinner</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D8</span><span class="day-date">Nov 3</span><span class="day-title">Drift School / Pola Museum — split</span></div>
+      <ul class="day-activities">
+        <li>Liam + Aidan: <a href="https://matenro-drift-racing.com" target="_blank" class="vl">Matenro Drift Racing</a> <a href="https://maps.google.com/?q=Fuji+Speedway+Oyama+Shizuoka" target="_blank" class="ml">📍</a> — half-day drift near Fuji Speedway · No IDP · ~A$160–260pp <span class="tag tag-book">Book 4–6 wks ahead</span></li>
+        <li>Christy: Optional join as passenger, or <a href="https://www.polamuseum.or.jp/en/" target="_blank" class="vl">Pola Museum of Art</a> <a href="https://maps.google.com/?q=Pola+Museum+of+Art+Hakone" target="_blank" class="ml">📍</a></li>
+        <li>Brian + Natasha: <a href="https://www.hakone-oam.or.jp/english/" target="_blank" class="vl">Hakone Open Air Museum</a> <a href="https://maps.google.com/?q=Hakone+Open+Air+Museum" target="_blank" class="ml">📍</a> (sculptures, accessible paths)</li>
+        <li><em style="color:var(--text-muted);font-size:12px">Confirm Matenro can reach Hakone Retreat before booking — non-standard pickup location</em></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D9</span><span class="day-date">Nov 4</span><span class="day-title">JDM Five Lakes / Lake Ashi / Golf</span></div>
+      <ul class="day-activities">
+        <li>Liam + Christy (+ Aidan optional): JDM rental — <a href="https://maps.google.com/?q=Fuji+Five+Lakes+Yamanashi+Japan" target="_blank" class="vl">Fuji Five Lakes</a> <a href="https://maps.google.com/?q=Fuji+Five+Lakes" target="_blank" class="ml">📍</a> self-drive · IDP required <span class="tag tag-book">Book 4–6 wks ahead</span></li>
+        <li>Brian: Golf — <a href="https://maps.google.com/?q=Fujizakura+Country+Club+Yamanashi" target="_blank" class="vl">Fujizakura / Lake Yamanaka</a> <a href="https://maps.google.com/?q=Lake+Yamanaka+Golf+Yamanashi" target="_blank" class="ml">📍</a> (via Hakone Retreat concierge, round 1)</li>
+        <li>Brian + Natasha (+ Aidan if not driving): <a href="https://www.hakonenavi.jp/en/hakone-ropeway/" target="_blank" class="vl">Hakone Ropeway</a> <a href="https://maps.google.com/?q=Hakone+Ropeway" target="_blank" class="ml">📍</a> → <a href="https://maps.google.com/?q=Owakudani+Hakone" target="_blank" class="vl">Owakudani</a> → <a href="https://maps.google.com/?q=Lake+Ashi+Cruise+Hakone" target="_blank" class="vl">Lake Ashi cruise</a> <a href="https://maps.google.com/?q=Lake+Ashi+Hakone" target="_blank" class="ml">📍</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Hakone / Sengokuhara</div>
+      <div class="cost-badge">~A$700<span>/pp · day</span> <span>· Hakone Retreat premium + activity spend (drift/JDM)</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Naraya+Cafe+Hakone+Yumoto" target="_blank" class="vl">Naraya Cafe</a> <a href="https://maps.google.com/?q=Naraya+Cafe+Hakone-Yumoto" target="_blank" class="ml">📍</a> — Hakone-Yumoto, 20 min taxi · converted machiya, very popular for good reason</li>
+          <li><a href="https://maps.google.com/?q=Amazake-chaya+Hakone+old+road" target="_blank" class="vl">Amazake-chaya</a> <a href="https://maps.google.com/?q=Amazake+chaya+Hakone" target="_blank" class="ml">📍</a> — Hakone old road, 15 min taxi · 350-year-old teahouse, hot amazake + mochi</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><strong style="color:var(--text)">Hakone Retreat in-house lounge</strong> — the practical and genuinely good choice · curated Japanese whisky + sake, no travel needed after a long activity day</li>
+          <li><a href="https://maps.google.com/?q=Gora+Brewery+Hakone" target="_blank" class="vl">Gora Brewery</a> <a href="https://maps.google.com/?q=Gora+Brewery" target="_blank" class="ml">📍</a> — Gora, 20 min taxi · local craft beer, casual taproom, worth the ride if you want to leave the property</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ NAGANO ═══ -->
+<section class="city-section" id="nagano">
+  <div class="city-hero" style="background-image: url('https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1800&q=80')">
+    <div class="city-hero-content">
+      <div class="city-number">City 03 of 10</div>
+      <h2 class="city-name">Nagano</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 5 – 7 · 2 nights</span>
+        <span class="city-hotel">🏨 <a href="https://www.metro-nagano.com/en/" target="_blank" class="hotel-link">Hotel Metropolitan Nagano</a> <a href="https://maps.google.com/?q=Hotel+Metropolitan+Nagano" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚄</span>
+    <div class="transport-details">
+      <strong>Hokuriku Shinkansen — Hakone-Yumoto → Odawara → Tokyo → Nagano · Total ~2.5 hrs · ~A$169pp</strong>
+    </div>
+    <a class="transport-link" href="https://www.eki-net.com/en/" target="_blank">Ekinet →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D10</span><span class="day-date">Nov 5</span><span class="day-title">Travel / Zenko-ji</span></div>
+      <ul class="day-activities">
+        <li>Shinkansen: Hakone-Yumoto → Odawara → Tokyo → Nagano (~2.5 hrs)</li>
+        <li>Afternoon: <a href="https://www.zenkoji.jp/english/" target="_blank" class="vl">Zenko-ji Temple</a> <a href="https://maps.google.com/?q=Zenko-ji+Temple+Nagano" target="_blank" class="ml">📍</a> — flat walk, suits all</li>
+        <li>Dinner: Oyaki (stuffed dumplings)</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D11</span><span class="day-date">Nov 6</span><span class="day-title">Snow Monkeys / Obuse</span></div>
+      <ul class="day-activities">
+        <li>Morning: <a href="https://www.jigokudani-yaenkoen.co.jp/en/" target="_blank" class="vl">Jigokudani Snow Monkey Park</a> <a href="https://maps.google.com/?q=Jigokudani+Monkey+Park+Nagano" target="_blank" class="ml">📍</a> — macaques in hot springs (~30 min bus, ~8,000 steps)</li>
+        <li>Afternoon: Obuse — <a href="https://maps.google.com/?q=Hokusai+Museum+Obuse+Nagano" target="_blank" class="vl">Hokusai Museum</a> <a href="https://maps.google.com/?q=Hokusai+Museum+Obuse" target="_blank" class="ml">📍</a>, chestnut sweets, sake brewery · Easy pace, suits all</li>
+        <li>Evening: izakaya (Liam + Aidan)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Nagano station area</div>
+      <div class="cost-badge">~A$250<span>/pp · day</span> <span>· budget city, Metropolitan hotel, cheap food options everywhere</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Kurabito+Stand+Nagano" target="_blank" class="vl">Kurabito Stand</a> <a href="https://maps.google.com/?q=Kurabito+Stand+Nagano+coffee" target="_blank" class="ml">📍</a> — 8 min walk · specialty coffee from a sake brewery · unusual combination that works</li>
+          <li><a href="https://maps.google.com/?q=Cafe+Kamon+Nagano+Zenkoji" target="_blank" class="vl">Café Kamon</a> <a href="https://maps.google.com/?q=Cafe+Kamon+Nagano" target="_blank" class="ml">📍</a> — near Zenkoji, 12 min walk · long-standing local café, good for a mid-temple-walk break</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=sake+bar+Nagano+station" target="_blank" class="vl">Suwa no Shizuku</a> <a href="https://maps.google.com/?q=sake+bar+Nagano" target="_blank" class="ml">📍</a> — 10 min walk · Nagano sake specialist, local labels you won't find in Tokyo</li>
+          <li><strong style="color:var(--text)">Hotel Metropolitan bar</strong> — in-house, solid whisky list, good pre-dinner option</li>
+          <li><a href="https://maps.google.com/?q=izakaya+Nagano+station+east+exit" target="_blank" class="vl">Station east exit izakayas</a> <a href="https://maps.google.com/?q=Nagano+station+east+exit+izakaya" target="_blank" class="ml">📍</a> — 5 min walk · cheap, excellent local food + drinks, just walk until something looks right</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ TAKAYAMA ═══ -->
+<section class="city-section" id="takayama">
+  <div class="city-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bb/Nakabashi_at_hida_takayama.jpg'); background-position: center 55%;">
+    <div class="city-hero-content">
+      <div class="city-number">City 04 of 10</div>
+      <h2 class="city-name">Takayama</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 7 – 9 · 2 nights</span>
+        <span class="city-hotel">🏨 <a href="https://kai-ryokan.jp/en/kai_takayama/" target="_blank" class="hotel-link">Hoshino Resorts KAI Takayama</a> <a href="https://maps.google.com/?q=KAI+Takayama+Hoshino+Resorts" target="_blank" class="ml">📍</a> · 10 meals included</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚂</span>
+    <div class="transport-details">
+      <strong>Wideview Hida limited express — Nagano → Matsumoto → Takayama · ~3.5 hrs · ~A$79pp</strong>
+      Scenic Alpine route, no changes required
+    </div>
+    <a class="transport-link" href="https://www.eki-net.com/en/" target="_blank">Ekinet →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D12</span><span class="day-date">Nov 7</span><span class="day-title">Travel → Takayama</span></div>
+      <ul class="day-activities">
+        <li>Wideview Hida: Nagano → Matsumoto → Takayama (~3.5 hrs scenic Alpine route)</li>
+        <li>Arrive mid-afternoon: <a href="https://maps.google.com/?q=Sanmachi+Suji+Historic+District+Takayama" target="_blank" class="vl">Sanmachi Suji</a> <a href="https://maps.google.com/?q=Sanmachi+Suji+Takayama" target="_blank" class="ml">📍</a> historic district evening walk</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D13</span><span class="day-date">Nov 8</span><span class="day-title">Hida Furukawa / Jimny / Markets</span></div>
+      <ul class="day-activities">
+        <li>Morning: <a href="https://maps.google.com/?q=Hida+Furukawa+Gifu+Japan" target="_blank" class="vl">Hida Furukawa</a> <a href="https://maps.google.com/?q=Hida+Furukawa" target="_blank" class="ml">📍</a> — Your Name pilgrimage (Aidan, 15 min by train) · Carp canal, sake breweries</li>
+        <li>Midday: <a href="https://maps.google.com/?q=Takayama+Jinya+Government+House" target="_blank" class="vl">Takayama Jinya</a> <a href="https://maps.google.com/?q=Takayama+Jinya" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Takayama+Morning+Market+Jinya-mae" target="_blank" class="vl">morning markets</a></li>
+        <li>Afternoon: Liam + Christy + Aidan — Jimny/4WD off-road, Hida mountains <span class="tag tag-book">Book 2–4 wks ahead</span></li>
+        <li>Brian + Natasha: <a href="https://www.hidanosato-tpo.jp/english" target="_blank" class="vl">Hida Folk Village</a> <a href="https://maps.google.com/?q=Hida+Folk+Village+Takayama" target="_blank" class="ml">📍</a> (open air museum, accessible)</li>
+        <li>Evening: Kaiseki dinner at KAI Takayama (included)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Takayama / Sanmachi Suji</div>
+      <div class="cost-badge">~A$520<span>/pp · day</span> <span>· KAI premium but 10 meals included across 2 nights = strong value</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Hida+Coffee+Takayama+Jinya" target="_blank" class="vl">Hida Coffee</a> <a href="https://maps.google.com/?q=Hida+Coffee+Takayama" target="_blank" class="ml">📍</a> — Jinya-mae, 5 min walk · local roaster in a historic Meiji-era building</li>
+          <li><a href="https://maps.google.com/?q=Cafe+Dontaku+Takayama+Sanmachi" target="_blank" class="vl">Café Dontaku</a> <a href="https://maps.google.com/?q=Cafe+Dontaku+Sanmachi+Suji" target="_blank" class="ml">📍</a> — Sanmachi Suji, 8 min walk · charming old-town shophouse café, good for a mid-walk stop</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Funasaka+Sake+Brewery+Takayama" target="_blank" class="vl">Funasaka Sake Brewery</a> <a href="https://maps.google.com/?q=Funasaka+Brewery+Sanmachi" target="_blank" class="ml">📍</a> — Sanmachi Suji, 8 min walk · tasting room + sake by the glass, family-run since 1702</li>
+          <li><a href="https://maps.google.com/?q=Hida+Craft+Beer+Takayama" target="_blank" class="vl">Hida Craft Beer</a> <a href="https://maps.google.com/?q=Hida+Craft+Beer+taproom+Takayama" target="_blank" class="ml">📍</a> — 10 min walk · local brewery taproom, good casual option after Sanmachi walking</li>
+          <li><a href="https://maps.google.com/?q=Red+Hill+Pub+Takayama" target="_blank" class="vl">Red Hill Pub</a> <a href="https://maps.google.com/?q=Red+Hill+Pub+Takayama" target="_blank" class="ml">📍</a> — 12 min walk · English-friendly, solid Japanese whisky + import beer selection</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ KANAZAWA ═══ -->
+<section class="city-section" id="kanazawa">
+  <div class="city-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/7c/Kenrokuen_Garden%2C_Kanazawa_%2853621201294%29.jpg'); background-position: center 55%;">
+    <div class="city-hero-content">
+      <div class="city-number">City 05 of 10</div>
+      <h2 class="city-name">Kanazawa</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 9 – 11 · 2 nights</span>
+        <span class="city-hotel">🏨 <a href="https://www.hyatt.com/hyatt-centric/en/US/KNZCA-hyatt-centric-kanazawa" target="_blank" class="hotel-link">Hyatt Centric Kanazawa</a> <a href="https://maps.google.com/?q=Hyatt+Centric+Kanazawa" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚌</span>
+    <div class="transport-details">
+      <strong>Split group on D14 — two different routes into Kanazawa</strong>
+      B+N: Wideview Hida → Toyama, Tsurugi Shinkansen → Kanazawa · L+C+A: Nohi Bus → Shirakawa-go → Kanazawa
+    </div>
+    <a class="transport-link" href="https://www.nouhibus.co.jp/en/" target="_blank">Nohi Bus →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D14</span><span class="day-date">Nov 9</span><span class="day-title">Shirakawa-go split → Kanazawa</span></div>
+      <ul class="day-activities">
+        <li>Brian + Natasha: Train → Toyama → Tsurugi Shinkansen → Kanazawa · Allow 20+ min connection · Rest afternoon: <a href="https://maps.google.com/?q=Higashi+Chaya+District+Kanazawa" target="_blank" class="vl">Higashi Chaya</a> <a href="https://maps.google.com/?q=Higashi+Chaya+Kanazawa" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Kanazawa+Castle" target="_blank" class="vl">Kanazawa Castle</a> <a href="https://maps.google.com/?q=Kanazawa+Castle+Park" target="_blank" class="ml">📍</a></li>
+        <li>Liam + Christy + Aidan: <a href="https://maps.google.com/?q=Shirakawa-go+UNESCO+Village+Gifu" target="_blank" class="vl">Shirakawa-go</a> <a href="https://maps.google.com/?q=Shirakawa-go" target="_blank" class="ml">📍</a> (UNESCO gassho-zukuri village, 2–3 hrs) → bus → Kanazawa</li>
+        <li>Group dinner: fresh seafood — snow crab season starting</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D15</span><span class="day-date">Nov 10</span><span class="day-title">Full day Kanazawa</span></div>
+      <ul class="day-activities">
+        <li>Morning (all): <a href="https://kenroku-en.jp/en/" target="_blank" class="vl">Kenroku-en Garden</a> <a href="https://maps.google.com/?q=Kenroku-en+Garden+Kanazawa" target="_blank" class="ml">📍</a> — foliage peak potential · <a href="https://maps.google.com/?q=Kanazawa+Castle" target="_blank" class="vl">Kanazawa Castle</a> (2 min walk)</li>
+        <li>Brian: Golf (Hyatt Centric concierge, round 2 of 2) — afternoon</li>
+        <li>Natasha: <a href="https://maps.google.com/?q=Omicho+Market+Kanazawa" target="_blank" class="vl">Omicho Market</a> <a href="https://maps.google.com/?q=Omicho+Market+Kanazawa" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Nagamachi+Samurai+District+Kanazawa" target="_blank" class="vl">Nagamachi Samurai District</a> <a href="https://maps.google.com/?q=Nagamachi+Kanazawa" target="_blank" class="ml">📍</a></li>
+        <li>Liam + Christy + Aidan: <a href="https://www.kanazawa21.jp/en/" target="_blank" class="vl">21st Century Museum</a> <a href="https://maps.google.com/?q=21st+Century+Museum+of+Contemporary+Art+Kanazawa" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Katamachi+bar+district+Kanazawa" target="_blank" class="vl">Katamachi bar district</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · central Kanazawa</div>
+      <div class="cost-badge">~A$340<span>/pp · day</span> <span>· Hyatt Centric + excellent food scene + Katamachi bar district on the doorstep</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=D%26Department+Kanazawa+21st+Century+Museum" target="_blank" class="vl">D&amp;Department Kanazawa</a> <a href="https://maps.google.com/?q=D+Department+Kanazawa" target="_blank" class="ml">📍</a> — 10 min walk · design-store café attached to 21st Century Museum, excellent coffee + lunch</li>
+          <li><a href="https://maps.google.com/?q=Higashi+Chaya+tea+house+Kanazawa" target="_blank" class="vl">Higashi Chaya teahouses</a> <a href="https://maps.google.com/?q=Higashi+Chaya+District+Kanazawa" target="_blank" class="ml">📍</a> — 25 min walk · geisha district matcha cafés, several excellent options in a small area</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Katamachi+bar+district+Kanazawa" target="_blank" class="vl">Katamachi district</a> <a href="https://maps.google.com/?q=Katamachi+Kanazawa" target="_blank" class="ml">📍</a> — 10 min walk · already in the itinerary · 50+ bars/izakayas in a compact area, just walk in</li>
+          <li><a href="https://maps.google.com/?q=Bar+Chagall+Katamachi+Kanazawa" target="_blank" class="vl">Bar Chagall</a> <a href="https://maps.google.com/?q=Bar+Chagall+Kanazawa" target="_blank" class="ml">📍</a> — Katamachi, 12 min walk · old-school Japanese cocktail bar, serious Scotch list</li>
+          <li><a href="https://maps.google.com/?q=sake+bar+Omicho+Market+Kanazawa" target="_blank" class="vl">Tamanosake</a> <a href="https://maps.google.com/?q=sake+bar+near+Omicho+Kanazawa" target="_blank" class="ml">📍</a> — near Omicho, 15 min walk · specialist sake bar, 200+ labels, good counter seats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ KYOTO ═══ -->
+<section class="city-section" id="kyoto">
+  <div class="city-hero" style="background-image: url('https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=1800&q=80')">
+    <div class="city-hero-content">
+      <div class="city-number">City 06 of 10</div>
+      <h2 class="city-name">Kyoto</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 11 – 14 · 3 nights</span>
+        <span class="city-hotel">🏨 <a href="https://acehotel.com/kyoto/" target="_blank" class="hotel-link">Ace Hotel Kyoto</a> <a href="https://maps.google.com/?q=Ace+Hotel+Kyoto" target="_blank" class="ml">📍</a> · Osaka 14 min by Shinkansen</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚄</span>
+    <div class="transport-details">
+      <strong>Hokuriku Shinkansen + Thunderbird — Kanazawa → Tsuruga (~45 min) → Kyoto (~50 min) · Total ~1h 35m · ~A$76pp</strong>
+      Two separate tickets via e5489 — Thunderbird truncated to Tsuruga since Mar 2024
+    </div>
+    <a class="transport-link" href="https://www.westjr.co.jp/global/en/ticket/e5489/" target="_blank">e5489 →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D16</span><span class="day-date">Nov 11</span><span class="day-title">Travel / Fushimi Inari</span></div>
+      <ul class="day-activities">
+        <li>Shinkansen Kanazawa → Tsuruga, transfer Thunderbird → Kyoto (~1h 35m total)</li>
+        <li>Afternoon: <a href="https://inari.jp/en/" target="_blank" class="vl">Fushimi Inari</a> <a href="https://maps.google.com/?q=Fushimi+Inari+Shrine+Kyoto" target="_blank" class="ml">📍</a> — Liam + Christy + Aidan to upper gates · Brian + Natasha lower torii only</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D17</span><span class="day-date">Nov 12</span><span class="day-title">Philosopher's Path / Gion — high step day</span></div>
+      <ul class="day-activities">
+        <li><a href="https://maps.google.com/?q=Philosopher%27s+Path+Kyoto" target="_blank" class="vl">Philosopher's Path</a> <a href="https://maps.google.com/?q=Philosopher+Path+Kyoto" target="_blank" class="ml">📍</a> — foliage peak · <a href="https://maps.google.com/?q=Nanzen-ji+Temple+Kyoto" target="_blank" class="vl">Nanzen-ji</a> <a href="https://maps.google.com/?q=Nanzen-ji+Kyoto" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Eikan-do+Temple+Kyoto" target="_blank" class="vl">Eikan-do</a> <a href="https://maps.google.com/?q=Eikan-do+Kyoto" target="_blank" class="ml">📍</a> · Full route ~13,000 steps</li>
+        <li>Brian + Natasha lighter option: <a href="https://maps.google.com/?q=Nishiki+Market+Kyoto" target="_blank" class="vl">Nishiki Market</a> <a href="https://maps.google.com/?q=Nishiki+Market+Kyoto" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Gion+Hanamikoji+Kyoto" target="_blank" class="vl">Gion architecture walk</a></li>
+        <li>Evening: <a href="https://maps.google.com/?q=Gion+Hanamikoji+Street+Kyoto" target="_blank" class="vl">Gion Hanamikoji</a> <a href="https://maps.google.com/?q=Gion+Hanamikoji+Kyoto" target="_blank" class="ml">📍</a> · <a href="https://kyotobrewing.com/" target="_blank" class="vl">Kyoto Brewing Company</a> <a href="https://maps.google.com/?q=Kyoto+Brewing+Company+taproom" target="_blank" class="ml">📍</a> taproom (Liam)</li>
+        <li><em style="color:var(--text-muted);font-size:12px">D18 is designated rest day for Brian + Natasha</em></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D18</span><span class="day-date">Nov 13</span><span class="day-title">Arashiyama / Nintendo Museum / Rest</span></div>
+      <ul class="day-activities">
+        <li>Liam + Brian + Natasha: <a href="https://maps.google.com/?q=Arashiyama+Bamboo+Grove+Kyoto" target="_blank" class="vl">Arashiyama Bamboo Grove</a> <a href="https://maps.google.com/?q=Arashiyama+Bamboo+Grove+Kyoto" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Tenryu-ji+Temple+Arashiyama" target="_blank" class="vl">Tenryu-ji</a> <a href="https://maps.google.com/?q=Tenryu-ji+Arashiyama+Kyoto" target="_blank" class="ml">📍</a>, <a href="https://www.sagano-kanko.co.jp/en/" target="_blank" class="vl">Sagano Romantic Train</a> <a href="https://maps.google.com/?q=Sagano+Scenic+Railway+Arashiyama" target="_blank" class="ml">📍</a> <span class="tag tag-book">Book when Nov opens</span></li>
+        <li>Brian + Natasha: rest afternoon</li>
+        <li>Christy + Aidan: <a href="https://museum.nintendo.com/" target="_blank" class="vl">Nintendo Museum</a> <a href="https://maps.google.com/?q=Nintendo+Museum+Uji+Kyoto" target="_blank" class="ml">📍</a>, Uji (~35 min Kintetsu) <span class="tag tag-priority">Lottery booking</span></li>
+        <li><em style="color:var(--text-muted);font-size:12px">Uji and Arashiyama are opposite directions — the split is the only workable approach</em></li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D19</span><span class="day-date">Nov 14</span><span class="day-title">Kyoto morning → Osaka</span></div>
+      <ul class="day-activities">
+        <li>Morning: <a href="https://www.shokoku-ji.jp/kinkakuji/en/" target="_blank" class="vl">Kinkaku-ji</a> <a href="https://maps.google.com/?q=Kinkakuji+Golden+Pavilion+Kyoto" target="_blank" class="ml">📍</a> at opening · <a href="https://maps.google.com/?q=Nijo+Castle+Kyoto" target="_blank" class="vl">Nijo Castle</a> <a href="https://maps.google.com/?q=Nijo+Castle+Kyoto" target="_blank" class="ml">📍</a></li>
+        <li>Liam: <a href="https://maps.google.com/?q=Shimogamo+record+shops+Kyoto" target="_blank" class="vl">Shimogamo records</a> · Aidan: <a href="https://www.kyotomm.jp/en/" target="_blank" class="vl">Manga Museum</a> <a href="https://maps.google.com/?q=Kyoto+International+Manga+Museum" target="_blank" class="ml">📍</a> · Natasha: <a href="https://maps.google.com/?q=Teramachi+shopping+arcade+Kyoto" target="_blank" class="vl">Teramachi arcade</a> <a href="https://maps.google.com/?q=Teramachi+Kyoto" target="_blank" class="ml">📍</a></li>
+        <li>13:00: Hankyu line Kyoto-Kawaramachi → Osaka-Umeda (~45 min, ~¥400, Suica)</li>
+        <li>Evening: <a href="https://maps.google.com/?q=Dotonbori+Osaka" target="_blank" class="vl">Dotonbori</a> <a href="https://maps.google.com/?q=Dotonbori+Osaka" target="_blank" class="ml">📍</a>, Namba · Group dinner — takoyaki, kushikatsu</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Ace Hotel area / Karasuma</div>
+      <div class="cost-badge">~A$340<span>/pp · day</span> <span>· Ace Hotel, temple entry fees, mid-range dining · most days A$280–380</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Weekenders+Coffee+Tominokoji+Kyoto" target="_blank" class="vl">Weekenders Coffee Tominokoji</a> <a href="https://maps.google.com/?q=Weekenders+Coffee+Kyoto" target="_blank" class="ml">📍</a> — 8 min walk · best local roaster, unpretentious, excellent filter</li>
+          <li><a href="https://maps.google.com/?q=Percent+Arabica+Higashiyama+Kyoto" target="_blank" class="vl">% Arabica Higashiyama</a> <a href="https://maps.google.com/?q=Arabica+Higashiyama+Kyoto" target="_blank" class="ml">📍</a> — 30 min walk · worth it · canal-side setting is one of the best café spots in Japan</li>
+          <li><a href="https://maps.google.com/?q=Kurasu+Higashiyama+Kyoto" target="_blank" class="vl">Kurasu</a> <a href="https://maps.google.com/?q=Kurasu+coffee+Kyoto" target="_blank" class="ml">📍</a> — Higashiyama, 25 min · specialty, stream-side terrace, excellent matcha lattes too</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Bar+K6+Kiyamachi+Kyoto" target="_blank" class="vl">Bar K6</a> <a href="https://maps.google.com/?q=Bar+K6+Kyoto" target="_blank" class="ml">📍</a> — Kiyamachi, 12 min walk · legendary cocktail bar, classic Japanese bartending, serious Scotch list</li>
+          <li><a href="https://maps.google.com/?q=Sake+Bar+Yoramu+Kyoto" target="_blank" class="vl">Sake Bar Yoramu</a> <a href="https://maps.google.com/?q=Yoramu+sake+bar+Kyoto" target="_blank" class="ml">📍</a> — Nakagyo, 15 min walk · 70+ sake by the glass, Israeli owner explains everything, perfect for sake novices</li>
+          <li><a href="https://maps.google.com/?q=Nishiki+market+sake+standing+bar+Kyoto" target="_blank" class="vl">Nishiki Warai</a> <a href="https://maps.google.com/?q=Nishiki+Warai+Kyoto" target="_blank" class="ml">📍</a> — Nishiki Market, 15 min walk · standing sake + snacks bar, cheap + lively, no reservations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ OSAKA ═══ -->
+<section class="city-section" id="osaka">
+  <div class="city-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/47/Dotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg'); background-position: center 60%;">
+    <div class="city-hero-content">
+      <div class="city-number">City 07 of 10</div>
+      <h2 class="city-name">Osaka</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 14 – 16 · 2 nights</span>
+        <span class="city-hotel">🏨 <a href="https://www.marriott.com/hotels/travel/osaxy-w-osaka/" target="_blank" class="hotel-link">W Osaka</a> <a href="https://maps.google.com/?q=W+Osaka+Hotel" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D20</span><span class="day-date">Nov 15</span><span class="day-title">Full day Osaka</span></div>
+      <ul class="day-activities">
+        <li>Liam: <a href="https://www.minoh.beer/en/" target="_blank" class="vl">Minoh Beer taproom</a> <a href="https://maps.google.com/?q=Minoh+Beer+Taproom+Osaka" target="_blank" class="ml">📍</a> (45 min out — worth the trip)</li>
+        <li>Aidan: <a href="https://maps.google.com/?q=Den+Den+Town+Nipponbashi+Osaka" target="_blank" class="vl">Den Den Town</a> <a href="https://maps.google.com/?q=Den+Den+Town+Osaka" target="_blank" class="ml">📍</a> (anime, retro gaming, electronics)</li>
+        <li>Natasha: <a href="https://maps.google.com/?q=Tenjinbashisuji+Shopping+Street+Osaka" target="_blank" class="vl">Tenjinbashisuji</a> <a href="https://maps.google.com/?q=Tenjinbashisuji+Osaka" target="_blank" class="ml">📍</a> — longest covered shopping street in Japan</li>
+        <li>Group: <a href="https://maps.google.com/?q=Osaka+Castle" target="_blank" class="vl">Osaka Castle</a> <a href="https://maps.google.com/?q=Osaka+Castle+Park" target="_blank" class="ml">📍</a> afternoon (foliage, accessible)</li>
+        <li>Optional: Nara day trip — 35 min on Kintetsu · <a href="https://maps.google.com/?q=Todai-ji+Temple+Nara" target="_blank" class="vl">Todai-ji</a> <a href="https://maps.google.com/?q=Todai-ji+Nara" target="_blank" class="ml">📍</a>, Giant Buddha, deer (good for Brian + Natasha)</li>
+        <li>Evening: group izakaya</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D21</span><span class="day-date">Nov 16</span><span class="day-title">Osaka morning → Hiroshima</span></div>
+      <ul class="day-activities">
+        <li>Slow morning</li>
+        <li>~10:00: Hikari/Sakura Shinkansen Shin-Osaka → Hiroshima (~1h 20m) · SmartEX Hayatoku 21 · ~A$68pp</li>
+        <li>Afternoon: <a href="https://hpmmuseum.jp/?lang=en" target="_blank" class="vl">Peace Memorial Park and Museum</a> <a href="https://maps.google.com/?q=Hiroshima+Peace+Memorial+Museum" target="_blank" class="ml">📍</a> — allow 2–3 hrs · Don't rush this</li>
+        <li>Evening: Hiroshima-style okonomiyaki at <a href="https://maps.google.com/?q=Okonomi-mura+Hiroshima" target="_blank" class="vl">Okonomi-mura</a> <a href="https://maps.google.com/?q=Okonomi-mura+Hiroshima" target="_blank" class="ml">📍</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · W Osaka / Shinsaibashi</div>
+      <div class="cost-badge">~A$370<span>/pp · day</span> <span>· W Osaka expensive; food/drink city offsets it — Osaka is famously cheap to eat well</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Streamer+Coffee+Shinsaibashi+Osaka" target="_blank" class="vl">Streamer Coffee</a> <a href="https://maps.google.com/?q=Streamer+Coffee+Osaka+Shinsaibashi" target="_blank" class="ml">📍</a> — Shinsaibashi, 5 min walk · reliable espresso, good latte art, quick and strong</li>
+          <li><a href="https://maps.google.com/?q=Cafe+de+l+Ambre+Namba+Osaka" target="_blank" class="vl">Café de l'Ambre</a> <a href="https://maps.google.com/?q=Cafe+de+l+Ambre+Osaka" target="_blank" class="ml">📍</a> — Namba, 10 min walk · Osaka kissaten legend since 1948, slow-drip only, worth the experience</li>
+          <li><a href="https://maps.google.com/?q=Arabica+coffee+Kitahama+Osaka" target="_blank" class="vl">% Arabica Kitahama</a> <a href="https://maps.google.com/?q=Arabica+Kitahama+Osaka" target="_blank" class="ml">📍</a> — Kitahama, 20 min walk · riverside setting, great afternoon stop after Osaka Castle</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Craft+Beer+Base+Shinsaibashi+Osaka" target="_blank" class="vl">Craft Beer Base</a> <a href="https://maps.google.com/?q=Craft+Beer+Base+Osaka" target="_blank" class="ml">📍</a> — Shinsaibashi, 5 min walk · 20+ taps, best craft selection near the hotel, often standing room only</li>
+          <li><a href="https://maps.google.com/?q=Bar+Nayuta+Namba+Osaka" target="_blank" class="vl">Bar Nayuta</a> <a href="https://maps.google.com/?q=Bar+Nayuta+Osaka" target="_blank" class="ml">📍</a> — Namba, 12 min walk · serious cocktails, quiet and small, a proper bar</li>
+          <li><a href="https://maps.google.com/?q=Dotonbori+standing+bars+Osaka" target="_blank" class="vl">Dotonbori canal standing bars</a> <a href="https://maps.google.com/?q=Dotonbori+Osaka" target="_blank" class="ml">📍</a> — 5 min walk · cheap highballs and takoyaki, street-level people watching at its best</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ HIROSHIMA ═══ -->
+<section class="city-section" id="hiroshima">
+  <div class="city-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/b9/T%C5%8Dr%C5%8D_nagashi_and_Atomic_Bomb_Dome_in_Hiroshima.JPG'); background-position: center 50%;">
+    <div class="city-hero-content">
+      <div class="city-number">City 08 of 10</div>
+      <h2 class="city-name">Hiroshima</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 16 – 18 · 2 nights</span>
+        <span class="city-hotel">🏨 <a href="https://www.marriott.com/hotels/travel/hijsi-sheraton-grand-hiroshima/" target="_blank" class="hotel-link">Sheraton Grand Hiroshima</a> <a href="https://maps.google.com/?q=Sheraton+Grand+Hiroshima" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚄</span>
+    <div class="transport-details">
+      <strong>Hikari/Sakura Shinkansen — Shin-Osaka → Hiroshima · ~1h 20m · ~A$68pp</strong>
+      SmartEX Hayatoku 21 = 35% off when booked 21+ days ahead · Register at smartex.jp before leaving Australia
+    </div>
+    <a class="transport-link" href="https://smart-ex.jp/en/lp/top/" target="_blank">SmartEX →</a>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D22</span><span class="day-date">Nov 17</span><span class="day-title">Full day Hiroshima</span></div>
+      <ul class="day-activities">
+        <li>Liam + Aidan (+ Christy optional): <a href="https://www.mazda.com/en/about/museum/" target="_blank" class="vl">Mazda Museum</a> <a href="https://maps.google.com/?q=Mazda+Museum+Hiroshima" target="_blank" class="ml">📍</a> — free, book online <span class="tag tag-book">Book ahead</span></li>
+        <li>Brian + Natasha: <a href="https://maps.google.com/?q=Hiroshima+Castle" target="_blank" class="vl">Hiroshima Castle</a> <a href="https://maps.google.com/?q=Hiroshima+Castle" target="_blank" class="ml">📍</a>, <a href="https://maps.google.com/?q=Shukkei-en+Garden+Hiroshima" target="_blank" class="vl">Shukkei-en garden</a> <a href="https://maps.google.com/?q=Shukkei-en+Garden+Hiroshima" target="_blank" class="ml">📍</a></li>
+        <li>Afternoon: <a href="https://maps.google.com/?q=Hondori+Shopping+Arcade+Hiroshima" target="_blank" class="vl">Hondori shopping arcade</a> <a href="https://maps.google.com/?q=Hondori+Hiroshima" target="_blank" class="ml">📍</a></li>
+        <li>Evening: group dinner — Hiroshima oysters</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D23</span><span class="day-date">Nov 18</span><span class="day-title">Hiroshima → Miyajima</span></div>
+      <ul class="day-activities">
+        <li>10:00: JR San'yo Line → Miyajimaguchi (~26 min), JR ferry → Miyajima (~10 min) · Allow 1 hr door-to-door</li>
+        <li>Check in <a href="https://www.iwaso.com/english" target="_blank" class="vl">Iwaso Ryokan</a> <a href="https://maps.google.com/?q=Iwaso+Ryokan+Miyajima" target="_blank" class="ml">📍</a> · <a href="https://www.itsukushimajinja.jp/en/" target="_blank" class="vl">Itsukushima Shrine</a> <a href="https://maps.google.com/?q=Itsukushima+Shrine+Miyajima" target="_blank" class="ml">📍</a>, floating torii · Deer on the island</li>
+        <li>Liam + Aidan: <a href="https://maps.google.com/?q=Mount+Misen+Miyajima" target="_blank" class="vl">Mt Misen hike</a> <a href="https://maps.google.com/?q=Mt+Misen+Miyajima" target="_blank" class="ml">📍</a> (535m, ropeway available)</li>
+        <li>Brian + Natasha: Ropeway or flat shoreline walk</li>
+        <li>Dinner at Iwaso (included)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Sheraton / central Hiroshima</div>
+      <div class="cost-badge">~A$300<span>/pp · day</span> <span>· Sheraton mid-range, Hiroshima food is excellent and cheap</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Light+Up+Coffee+Hiroshima+Hondori" target="_blank" class="vl">Light Up Coffee</a> <a href="https://maps.google.com/?q=Light+Up+Coffee+Hiroshima" target="_blank" class="ml">📍</a> — Hondori, 10 min walk · best specialty roaster in Hiroshima, excellent pour-overs</li>
+          <li><a href="https://maps.google.com/?q=Ondo+Coffee+Nagarekawa+Hiroshima" target="_blank" class="vl">Ondo Coffee</a> <a href="https://maps.google.com/?q=Ondo+Coffee+Hiroshima" target="_blank" class="ml">📍</a> — Nagarekawa, 12 min walk · local favourite, relaxed atmosphere, good for a slow morning</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Nagarekawa+bar+district+Hiroshima" target="_blank" class="vl">Nagarekawa district</a> <a href="https://maps.google.com/?q=Nagarekawa+Hiroshima" target="_blank" class="ml">📍</a> — 15 min walk · Hiroshima's main bar street, 100+ options, just turn up and explore</li>
+          <li><a href="https://maps.google.com/?q=Bar+Jettatura+Nagarekawa+Hiroshima" target="_blank" class="vl">Bar Jettatura</a> <a href="https://maps.google.com/?q=Bar+Jettatura+Hiroshima" target="_blank" class="ml">📍</a> — Nagarekawa, 18 min walk · classic Japanese cocktail bar, quiet and proper</li>
+          <li><a href="https://maps.google.com/?q=sake+bar+Peace+Park+Hiroshima" target="_blank" class="vl">Mikawa sake bar</a> <a href="https://maps.google.com/?q=Mikawa+sake+Hiroshima" target="_blank" class="ml">📍</a> — Peace Park area, 12 min walk · local Hiroshima sake + small plates, good pre-dinner stop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MIYAJIMA ═══ -->
+<section class="city-section" id="miyajima">
+  <div class="city-hero" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=80')">
+    <div class="city-hero-content">
+      <div class="city-number">City 09 of 10</div>
+      <h2 class="city-name">Miyajima</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 18 – 19 · 1 night</span>
+        <span class="city-hotel">🏨 <a href="https://www.iwaso.com/english" target="_blank" class="hotel-link">Iwaso Ryokan</a> <a href="https://maps.google.com/?q=Iwaso+Ryokan+Miyajima" target="_blank" class="ml">📍</a> <span class="tag tag-priority">Book ASAP</span> · Western beds for B+N · 3 rooms</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-strip">
+    <span class="transport-icon">🚄</span>
+    <div class="transport-details">
+      <strong>Nozomi Shinkansen — Hiroshima → Shinagawa · ~4 hrs · ~A$133pp</strong>
+      Depart ~10:30 · Ferry → Miyajimaguchi → JR → Hiroshima (26 min) → Nozomi · Arrive Shinagawa ~16:00 · SmartEX Hayatoku 21
+    </div>
+    <a class="transport-link" href="https://smart-ex.jp/en/lp/top/" target="_blank">SmartEX →</a>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Miyajima island</div>
+      <div class="cost-badge">~A$380<span>/pp · night</span> <span>· Iwaso includes dinner + breakfast · almost no spend beyond ryokan once on the island</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Sarasvati+cafe+Miyajima" target="_blank" class="vl">Sarasvati</a> <a href="https://maps.google.com/?q=Sarasvati+Miyajima+cafe" target="_blank" class="ml">📍</a> — main street, 8 min walk · small island café, good matcha + light bites, relaxed</li>
+          <li><strong style="color:var(--text)">Momijian stalls</strong> — everywhere on the island · fresh momiji manju (maple leaf cakes) are the Miyajima thing · try both baked and fried versions</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><strong style="color:var(--text)">Iwaso in-house lounge</strong> — easiest and best option · sake, local beer + Hiroshima whisky · island shuts down early, this is the move</li>
+          <li><a href="https://maps.google.com/?q=Kaki-ya+oysters+Miyajima" target="_blank" class="vl">Kaki-ya</a> <a href="https://maps.google.com/?q=Kakiya+Miyajima" target="_blank" class="ml">📍</a> — main street, 10 min walk · fresh Hiroshima oysters + local sake, closes ~20:00 · go early</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ TOKYO — CLOSING ═══ -->
+<section class="city-section" id="closing">
+  <div class="city-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/4c/Rainbow_Bridge_%28Tokyo%29_at_night.JPG'); background-position: center 50%;">
+    <div class="city-hero-content">
+      <div class="city-number">City 10 of 10 — Closing Night</div>
+      <h2 class="city-name">Tokyo</h2>
+      <div class="city-meta">
+        <span class="city-dates">Nov 19 – 20 · 1 night</span>
+        <span class="city-hotel">🏨 <a href="https://www.princehotels.com/shinagawa/" target="_blank" class="hotel-link">Shinagawa Prince Hotel</a> <a href="https://maps.google.com/?q=Shinagawa+Prince+Hotel+Tokyo" target="_blank" class="ml">📍</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D24</span><span class="day-date">Nov 19</span><span class="day-title">Miyajima → Shinagawa</span></div>
+      <ul class="day-activities">
+        <li>Morning: final island walk · Omotesando shopping on Miyajima</li>
+        <li>10:30: Ferry → Miyajimaguchi → JR to Hiroshima (26 min) → Nozomi → Shinagawa (~4 hrs)</li>
+        <li>Arrive ~16:00 · Check in Shinagawa Prince · Easy dinner · Early night</li>
+        <li>⚠️ Evening: Send bags to HND via <a href="https://www.kuronekoyamato.co.jp/ytc/eng/" target="_blank" class="vl">Yamato Transport</a> (~¥2,000/bag) — arrange at hotel desk</li>
+      </ul>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header"><span class="day-num">D25</span><span class="day-date">Nov 20</span><span class="day-title">Departure</span></div>
+      <ul class="day-activities">
+        <li>04:00 — Wake up</li>
+        <li>04:15 — Keikyu Shinagawa → HND (13 min)</li>
+        <li>04:30–05:45 — Collect bags, check in, security</li>
+        <li>Liam + Christy: Qantas Business Lounge, Terminal 3 (International)</li>
+        <li>06:55 — QF26 departs HND → SYD · Arrives 18:50 same day</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="local-picks">
+    <div class="local-picks-top">
+      <div class="local-picks-header">☕ Bars &amp; Coffee · Shinagawa Prince</div>
+      <div class="cost-badge">~A$200<span>/pp · night</span> <span>· 4am departure next morning · priority is dinner + bed, not bars</span></div>
+    </div>
+    <div class="local-picks-cols">
+      <div class="local-picks-col">
+        <div class="local-picks-label">Cafes</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Arabica+coffee+Shinagawa+station" target="_blank" class="vl">% Arabica Shinagawa</a> <a href="https://maps.google.com/?q=Arabica+Shinagawa" target="_blank" class="ml">📍</a> — in the station complex, 3 min walk · last good coffee before the airport tomorrow</li>
+          <li><strong style="color:var(--text)">Shinagawa Prince café / lounge</strong> — in-house · easier given the 4am wake-up; save the exploring for earlier in the trip</li>
+        </ul>
+      </div>
+      <div class="local-picks-col">
+        <div class="local-picks-label">Bars</div>
+        <ul class="local-picks-list">
+          <li><a href="https://maps.google.com/?q=Epice+Shinagawa+wine+bar" target="_blank" class="vl">Epice</a> <a href="https://maps.google.com/?q=Epice+wine+bar+Shinagawa" target="_blank" class="ml">📍</a> — Shinagawa station building, 5 min walk · casual wine + small plates, easy pre-bed option</li>
+          <li><strong style="color:var(--text)">Shinagawa Prince in-house bars</strong> — most practical option · have one drink, pack your bags, set three alarms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ BOOKING PRIORITY ═══ -->
+<section id="booking">
+  <div class="full-section">
+    <h2 class="section-title">Booking Priority</h2>
+    <p class="section-subtitle">In order. The top items are genuinely time-sensitive.</p>
+
+    <div class="booking-list">
+      <div class="booking-item">
+        <span class="booking-num">#1</span>
+        <div><div class="booking-what">JAL JL52 (Oct 27) — Business ×2, Economy ×3</div><div class="booking-notes">Check QFF Classic Award availability first. Book individually — not as group of 5.</div></div>
+        <span class="booking-when u-now">Book now</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#2</span>
+        <div><div class="booking-what">QF26 (Nov 20) — Business ×2, Economy ×3</div><div class="booking-notes">A$773pp economy. QFF points for Liam + Christy. Taxes ~A$800.</div></div>
+        <span class="booking-when u-now">Book now</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#3</span>
+        <div><div class="booking-what">SmartEX account</div><div class="booking-notes">Register at <a href="https://smart-ex.jp/en/lp/top/" target="_blank" style="color:var(--accent)">smart-ex.jp</a> — foreign cards accepted. Required for 35% Hayatoku 21 fares.</div></div>
+        <span class="booking-when u-now">Now</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#4</span>
+        <div><div class="booking-what"><a href="https://en.hakone-retreat.com/" target="_blank" style="color:var(--text)">Hakone Retreat fore/aft</a> — 3 rooms, 3 nights</div><div class="booking-notes">Biggest booking risk on the trip. Very limited rooms. ~A$8,300.</div></div>
+        <span class="booking-when u-now">ASAP</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#5</span>
+        <div><div class="booking-what"><a href="https://www.iwaso.com/english" target="_blank" style="color:var(--text)">Iwaso Ryokan, Miyajima</a> — 3 rooms, 1 night</div><div class="booking-notes">Request Western beds for Brian + Natasha at booking.</div></div>
+        <span class="booking-when u-now">ASAP</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#6</span>
+        <div><div class="booking-what"><a href="https://museum.nintendo.com/" target="_blank" style="color:var(--text)">Nintendo Museum</a> — lottery booking</div><div class="booking-notes">Monthly lottery. Same urgency as Ghibli. Christy + Aidan.</div></div>
+        <span class="booking-when u-now">ASAP</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#7</span>
+        <div><div class="booking-what">Golf ×2 rounds (Brian)</div><div class="booking-notes">Hakone Retreat concierge (D9, round 1) + Hyatt Centric Kanazawa concierge (D15, round 2).</div></div>
+        <span class="booking-when u-now">ASAP</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#8</span>
+        <div><div class="booking-what"><a href="https://www.ghibli-museum.jp/en/" target="_blank" style="color:var(--text)">Ghibli Museum</a> — Aidan top priority</div><div class="booking-notes">Buy Aug or Sep via Lawson — 10th of each month. Sells out instantly.</div></div>
+        <span class="booking-when u-asap">Aug / Sep only</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#9</span>
+        <div><div class="booking-what">Sushi omakase Tokyo (D5)</div><div class="booking-notes"><a href="https://maps.google.com/?q=Harutaka+Ginza+Tokyo" target="_blank" style="color:var(--accent)">Harutaka</a> or <a href="https://maps.google.com/?q=Sushi+Yoshitake+Ginza+Tokyo" target="_blank" style="color:var(--accent)">Sushi Yoshitake</a>. The one premium dinner. ~A$2,300 for the group.</div></div>
+        <span class="booking-when u-asap">1–3 months ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#10</span>
+        <div><div class="booking-what"><a href="https://matenro-drift-racing.com" target="_blank" style="color:var(--text)">Matenro Drift Racing</a> (D8)</div><div class="booking-notes">Confirm hotel pickup at Hakone Retreat before booking. No IDP needed. ~A$160–260pp.</div></div>
+        <span class="booking-when u-asap">4–6 wks ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#11</span>
+        <div><div class="booking-what">JDM rental — Fuji Five Lakes (D9)</div><div class="booking-notes">Nippon Classic Cars or similar. IDP required (Liam confirmed). Half-day loop.</div></div>
+        <span class="booking-when u-asap">4–6 wks ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#12</span>
+        <div><div class="booking-what">SmartEX train tickets — Osaka → Hiroshima + Hiroshima → Shinagawa</div><div class="booking-notes">Hayatoku 21 = 35% off 21+ days ahead. Also book Kanazawa → Tsuruga Shinkansen via <a href="https://www.westjr.co.jp/global/en/ticket/e5489/" target="_blank" style="color:var(--accent)">e5489</a>.</div></div>
+        <span class="booking-when u-asap">21+ days before</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#13</span>
+        <div><div class="booking-what"><a href="https://www.nouhibus.co.jp/en/" target="_blank" style="color:var(--text)">Nohi Bus</a> — Takayama → Shirakawa-go → Kanazawa (L+C+A, D14)</div><div class="booking-notes">~A$25pp. Book ahead via nouhibus.co.jp.</div></div>
+        <span class="booking-when u-asap">Book ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#14</span>
+        <div><div class="booking-what"><a href="https://teamlab.art/e/planets/" target="_blank" style="color:var(--text)">TeamLab Planets</a>, Tokyo</div><div class="booking-notes">Sells out. Book as soon as dates open.</div></div>
+        <span class="booking-when u-soon">4–6 wks ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#15</span>
+        <div><div class="booking-what"><a href="https://www.sagano-kanko.co.jp/en/" target="_blank" style="color:var(--text)">Sagano Romantic Train</a> (D18)</div><div class="booking-notes">Runs Nov 1 – Dec 29. Book when November schedule opens.</div></div>
+        <span class="booking-when u-soon">When Nov opens</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#16</span>
+        <div><div class="booking-what">Jimny / 4WD hire Takayama (D13)</div><div class="booking-notes">Ekimae Rent-a-Car or guided operator. IDP required.</div></div>
+        <span class="booking-when u-soon">2–4 wks ahead</span>
+      </div>
+      <div class="booking-item">
+        <span class="booking-num">#17</span>
+        <div><div class="booking-what"><a href="https://www.mazda.com/en/about/museum/" target="_blank" style="color:var(--text)">Mazda Museum Hiroshima</a> (D22)</div><div class="booking-notes">Free — book online in advance. No time pressure.</div></div>
+        <span class="booking-when u-soon">Anytime</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ BUDGET ═══ -->
+<section id="budget">
+  <div class="full-section">
+    <h2 class="section-title">Budget</h2>
+    <p class="section-subtitle">~A$15,620 per person · QFF 393,600 points used · 106,400 remaining</p>
+    <table class="budget-table">
+      <tr><td>Accommodation — 3 rooms, 25 nights</td><td>A$41,500</td></tr>
+      <tr><td>Food and drink</td><td>A$17,000</td></tr>
+      <tr><td>Transport — individual tickets + Suica</td><td>A$4,400</td></tr>
+      <tr><td>Activities</td><td>A$4,600</td></tr>
+      <tr><td>Insurance + incidentals</td><td>A$4,500</td></tr>
+      <tr><td>Flights — Aidan + Brian + Natasha (economy cash)</td><td>A$5,319</td></tr>
+      <tr><td>Points ticket taxes / carrier charges</td><td>A$800</td></tr>
+      <tr class="total"><td>Total</td><td>~A$78,100</td></tr>
+    </table>
+    <div style="margin-top:32px;padding:20px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:12px;">Big ticket items</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-muted);">
+        <div>Hakone Retreat fore/aft — <strong style="color:var(--text)">~A$8,300</strong> · biggest single property</div>
+        <div>KAI Takayama — <strong style="color:var(--text)">~A$7,200</strong> · includes 10 meals across 2 nights</div>
+        <div>Sushi omakase Tokyo — <strong style="color:var(--text)">~A$2,300</strong> · the one premium dinner</div>
+        <div>Matenro Drift Racing — <strong style="color:var(--text)">~A$420–520</strong> · Liam + Aidan</div>
+        <div>JDM Five Lakes rental — <strong style="color:var(--text)">~A$300–500</strong> · IDP required</div>
+        <div>JR Pass avoided — <strong style="color:#68c078">~A$1,400 saved</strong> across 5 people vs 21-day pass</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ COFFEE / BEER / RECORDS ═══ -->
+<section id="curated">
+  <div class="full-section">
+    <h2 class="section-title">Coffee · Beer · Records</h2>
+    <p class="section-subtitle">The important stuff.</p>
+    <div class="venues-grid">
+      <div class="venue-card">
+        <div class="venue-cat-header">☕ Coffee</div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Tokyo</div>
+          <div class="venue-names">
+            <a href="https://fuglen.com/pages/tokyo" target="_blank" class="vl">Fuglen</a> <a href="https://maps.google.com/?q=Fuglen+Tokyo+Tomigaya" target="_blank" class="ml">📍</a> (Tomigaya) · Switch Coffee <a href="https://maps.google.com/?q=Switch+Coffee+Meguro+Tokyo" target="_blank" class="ml">📍</a> (Meguro) · Bear Pond <a href="https://maps.google.com/?q=Bear+Pond+Espresso+Shimokitazawa" target="_blank" class="ml">📍</a> (Shimokitazawa)
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Kyoto</div>
+          <div class="venue-names">
+            % Arabica <a href="https://maps.google.com/?q=Percent+Arabica+Higashiyama+Kyoto" target="_blank" class="ml">📍</a> (Higashiyama) · Weekenders Coffee <a href="https://maps.google.com/?q=Weekenders+Coffee+Kyoto" target="_blank" class="ml">📍</a> · Kurasu <a href="https://maps.google.com/?q=Kurasu+Kyoto" target="_blank" class="ml">📍</a>
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Osaka</div>
+          <div class="venue-names">
+            Onibus Coffee <a href="https://maps.google.com/?q=Onibus+Coffee+Osaka" target="_blank" class="ml">📍</a> · Daughter Coffee <a href="https://maps.google.com/?q=Daughter+Coffee+Osaka" target="_blank" class="ml">📍</a>
+          </div>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-cat-header">🍺 Craft Beer</div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Tokyo</div>
+          <div class="venue-names">
+            Spring Valley Brewery <a href="https://maps.google.com/?q=Spring+Valley+Brewery+Daikanyama+Tokyo" target="_blank" class="ml">📍</a> Daikanyama
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Kyoto</div>
+          <div class="venue-names">
+            <a href="https://kyotobrewing.com/" target="_blank" class="vl">Kyoto Brewing Company</a> <a href="https://maps.google.com/?q=Kyoto+Brewing+Company" target="_blank" class="ml">📍</a> taproom
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Osaka</div>
+          <div class="venue-names">
+            <a href="https://www.minoh.beer/en/" target="_blank" class="vl">Minoh Beer</a> <a href="https://maps.google.com/?q=Minoh+Beer+Taproom+Osaka" target="_blank" class="ml">📍</a> taproom — 45 min out, worth every minute
+          </div>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-cat-header">🎵 Records</div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Tokyo</div>
+          <div class="venue-names">
+            <a href="https://diskunion.net/portal/ct/detail/1008000104" target="_blank" class="vl">Disk Union Shinjuku</a> <a href="https://maps.google.com/?q=Disk+Union+Shinjuku+Tokyo" target="_blank" class="ml">📍</a> (flagship) · Shimokitazawa <a href="https://maps.google.com/?q=Disk+Union+Shimokitazawa+Tokyo" target="_blank" class="ml">📍</a> · Jet Set Records <a href="https://maps.google.com/?q=Jet+Set+Records+Tokyo" target="_blank" class="ml">📍</a>
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Kyoto</div>
+          <div class="venue-names">
+            Shimogamo area <a href="https://maps.google.com/?q=record+shops+Shimogamo+Kyoto" target="_blank" class="ml">📍</a>
+          </div>
+        </div>
+        <div class="venue-city-group">
+          <div class="venue-city-label">Osaka</div>
+          <div class="venue-names">
+            Disk Union Osaka <a href="https://maps.google.com/?q=Disk+Union+Osaka" target="_blank" class="ml">📍</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Japan 2026 · Oct 27 – Nov 20</p>
+  <p>
+    <a href="https://smart-ex.jp/en/lp/top/" target="_blank">SmartEX</a> &nbsp;·&nbsp;
+    <a href="https://www.eki-net.com/en/" target="_blank">Ekinet</a> &nbsp;·&nbsp;
+    <a href="https://www.westjr.co.jp/global/en/ticket/e5489/" target="_blank">e5489</a> &nbsp;·&nbsp;
+    <a href="https://www.nouhibus.co.jp/en/" target="_blank">Nohi Bus</a> &nbsp;·&nbsp;
+    <a href="https://www.kuronekoyamato.co.jp/ytc/eng/" target="_blank">Yamato Transport</a> &nbsp;·&nbsp;
+    <a href="https://matenro-drift-racing.com" target="_blank">Matenro Drift</a> &nbsp;·&nbsp;
+    <a href="https://museum.nintendo.com/" target="_blank">Nintendo Museum</a> &nbsp;·&nbsp;
+    <a href="https://www.ghibli-museum.jp/en/" target="_blank">Ghibli Museum</a> &nbsp;·&nbsp;
+    <a href="https://teamlab.art/e/planets/" target="_blank">TeamLab Planets</a>
+  </p>
+  <p style="margin-top:16px;font-size:11px;color:#333;">Photos via Unsplash &amp; Wikimedia Commons · GitHub Pages ready</p>
+</footer>
+
+</body>
+</html>
